@@ -1,0 +1,6 @@
+name,age,city,score
+Alice,25,London,
+Bob,24,Paris,90
+Charlie,28,London,
+Diana,,Tokyo,67
+Ethan,38,,82

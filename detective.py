@@ -1,0 +1,32 @@
+import pandas as pd
+data = pd.read_csv("data.csv")
+print(data)
+print(data.head(3))
+print(data.shape)
+print(data.columns.tolist())
+print(data["score"])
+print(data["city"])
+print("how many people:",len(data))
+print("Average score:",data["score"].mean())
+print("highest score:",data["score"].max())
+print("lowest score:",data["score"].min())
+top=data["score"].idxmax()
+print("Top scorer:",data.loc[top,"name"])
+high=data[data["score"]>80]
+print(high)
+print("How many scored above 80:",len(high))
+print(data.groupby("city")["score"].mean())
+import matplotlib.pyplot as plt
+names=["Alice","Bob","Charlie",]
+scores=[88,90,91]
+plt.bar(names,scores)
+plt.title("scores")
+plt.show()
+plt.bar(data["name"],data["score"])
+plt.title("score by person")
+plt.xlabel("Name")
+plt.ylabel("Score")
+plt.show()
+plt.savefig("chart.png")
+data=pd.read_csv("messy.csv")
+print(data.isnull().sum())
